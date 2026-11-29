@@ -190,7 +190,7 @@ def sync_release(client, data):
             raise SyncError("Downloaded assets differ from GitHub release metadata")
         check_manifest(directory, names)
         metadata = {"name": data["name"] or tag, "body": data["body"] or "",
-                    "release_status": "pre" if data["isPrerelease"] else "latest"}
+                    "release_status": "pre" if data["isPrerelease"] else "lasted"}
         remote = client.get(tag)
         if remote is None:
             try:
