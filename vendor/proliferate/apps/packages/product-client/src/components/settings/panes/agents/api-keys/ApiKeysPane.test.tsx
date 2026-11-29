@@ -82,16 +82,17 @@ vi.mock("#product/components/settings/panes/agent-auth/ApiKeyCreatorModal", () =
   }: {
     open: boolean;
     heading: string;
-    envVarField?: {placeholder?: string};
+    envVarField?: {placeholder?: string; options?: readonly { value: string; label: string }[]};
     onSubmit: (input: { title: string; value: string; envVarName: string }) => void;
     onClose: () => void;
   }) =>
     open ? (
       <div>
         <div>{heading}</div>
+        {envVarField?.options?.map(option => <span key={option.value}>{option.label} option</span>)}
         <button
           type="button"
-          onClick={() => onSubmit({ title: "Personal key", value: "sk-ant-123", envVarName: envVarField?.placeholder ?? "" })}
+          onClick={() => onSubmit({ title: "Personal key", value: "sk-ant-123", envVarName: envVarField?.options?.find(option => option.label === "OpenAI")?.value ?? envVarField?.placeholder ?? "" })}
         >
           creator-submit
         </button>
@@ -416,6 +417,9 @@ describe("ApiKeysPane native credential adapter", () => {
     expect(keysEnabled).not.toHaveBeenCalled();
     const user = userEvent.setup();
     await user.click(screen.getByRole("button",{name:AGENT_API_KEYS_COPY.addAction}));
+    expect(screen.getByText("OpenAI option")).toBeTruthy();
+    expect(screen.getByText("Anthropic option")).toBeTruthy();
+    expect(screen.getByText("Google option")).toBeTruthy();
     await user.click(screen.getByRole("button",{name:"creator-submit"}));
     await waitFor(()=>expect(bridge.save).toHaveBeenCalledWith("openai","sk-ant-123"));
     expect(createMutate).not.toHaveBeenCalled();
