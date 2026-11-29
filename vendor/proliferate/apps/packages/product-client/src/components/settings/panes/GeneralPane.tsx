@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ProliferateIcon } from "#product/primitives/icons/proliferate-icons";
 import { useShallow } from "zustand/react/shallow";
 import { SettingsSection } from "#product/primitives/patterns/settings/SettingsSection";
 import { SETTINGS_CONTROL_WIDTH_CLASS, SettingsRow } from "#product/primitives/patterns/settings/SettingsRow";
@@ -72,6 +73,12 @@ export function GeneralPane() {
     <SettingsPageBody>
       <PageHeader variant="flat" title="General" />
 
+      <SettingsSection title="About GridAgent">
+        <SettingsRow label={<span className="flex items-center gap-2"><ProliferateIcon className="icon-large" aria-hidden="true" />GridAgent</span>} description="Scientific coding and engineering research agent" />
+        <SettingsRow label="Developer / publisher"><span className="text-ui">TopoDrive</span></SettingsRow>
+        <SettingsRow label="Lead developer"><span className="text-ui">Adex Hu</span></SettingsRow>
+      </SettingsSection>
+
       <SettingsSection title="Preferences">
           <SettingsRow
             label="Default open in"
@@ -128,7 +135,7 @@ export function GeneralPane() {
               when an update happens to be waiting: it is a standing preference,
               and a preference is only findable where preferences are. */}
           <SettingsRow
-            label="Keep Proliferate up to date"
+            label="Keep GridAgent up to date"
             description="Download updates in the background and offer to restart when they're ready"
           >
             <Switch

@@ -5,6 +5,8 @@ These instructions apply to every contributor and coding agent throughout this r
 
 ## Product identity — non-negotiable
 
+Product branding: GridAgent; developer and publisher: TopoDrive; lead developer: Adex Hu. Use the original `desktop/branding/gridagent-logo.webp` for the application UI, Windows executable, taskbar and installers. Generate native icons from that asset; do not substitute upstream logos. Preserve all third-party licenses and attribution, and keep internal upstream identifiers when needed for compatibility.
+
 GridAgent is a coding/research agent for electrical engineering, power systems and energy storage, not an expert system with a chat front end. The LLM is the primary research and modeling agent. GridAgent supplies the tools, professional solvers, scientific programming environment, persistent project workspace, documentation, evidence and visualization that the LLM needs to solve unfamiliar engineering problems.
 
 The LLM owns requirements interpretation, assumptions and clarification, mathematical/physical model formulation, code authoring, solver and algorithm selection, experiment design, diagnosis, debugging, revision and evidence-grounded synthesis. It decides the research trajectory within user authorization. Numerical libraries perform calculations and optimization; the runtime enforces permissions, executes tools, preserves evidence and enforces budgets. Verification can reject invalid evidence; it must not secretly choose a different engineering objective or replace the LLM's research decisions.

@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'vendor/proliferate/**'
+      - 'desktop/branding/**'
+      - 'scripts/generate-windows-branding.py'
       - 'integration/pi-runtime/**'
       - 'src/gridagent/native_service.py'
       - 'pyproject.toml'
@@ -11,6 +13,8 @@ on:
     branches: [main]
     paths:
       - 'vendor/proliferate/**'
+      - 'desktop/branding/**'
+      - 'scripts/generate-windows-branding.py'
       - 'integration/pi-runtime/**'
       - 'src/gridagent/native_service.py'
       - 'pyproject.toml'
@@ -53,6 +57,11 @@ jobs:
         run: pnpm --filter @anyharness/sdk build
       - name: Verify native file routing and legacy isolation
         run: pnpm --filter @anyharness/sdk-react test src/hooks/files.test.tsx
+      - name: Generate GridAgent Windows icons from the original logo
+        working-directory: .
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/generate-windows-branding.py
       - name: Build the retained desktop frontend
         run: pnpm --filter proliferate build
       - name: Verify retained native project inventory and path integration

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-config-schema/schema.json",
-  "productName": "Proliferate",
+  "productName": "GridAgent",
   "version": "0.4.27",
   "identifier": "com.proliferate.app",
   "build": {
@@ -14,7 +14,7 @@
     "withGlobalTauri": false,
     "windows": [
       {
-        "title": "Proliferate",
+        "title": "GridAgent",
         "width": 1440,
         "height": 900,
         "minWidth": 1024,
@@ -53,6 +53,10 @@
   "bundle": {
     "createUpdaterArtifacts": true,
     "active": true,
+    "publisher": "TopoDrive",
+    "copyright": "Copyright © TopoDrive. Lead developer: Adex Hu",
+    "shortDescription": "Scientific coding agent for electrical engineering",
+    "longDescription": "GridAgent by TopoDrive, led by Adex Hu. LLM-first engineering and scientific research workspace.",
     "targets": "all",
     "icon": [
       "icons/32x32.png",
