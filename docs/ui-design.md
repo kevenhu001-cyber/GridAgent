@@ -1,7 +1,13 @@
 # GridAgent desktop UI design contract
 
 The selected Proliferate desktop and shared design system are the baseline.
-Preserve its layout, typography, spacing, interaction and component styling.
+Preserve its layout, interaction and component anatomy. The owner has approved a
+ChatGPT-inspired visual refinement of the existing system, not a replacement shell.
+Use bundled Inter Variable for interface and prose, local Chinese system fallbacks,
+and Geist Mono for code. Default chat/composer type is 15px, compact UI 14px,
+hero 28px; preserve all appearance-size and zoom controls. Use paper-white light
+surfaces, a quiet composer outline, a recessed dark sidebar and more conversational
+vertical rhythm. These are GridAgent design choices, not copied proprietary fonts.
 Do not recreate the retired WinUI/WPF UI or build another desktop shell.
 
 - Reuse existing product components, their behavior, and state contracts before
