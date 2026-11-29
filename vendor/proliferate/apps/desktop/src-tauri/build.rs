@@ -30,6 +30,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=TAURI_ENV_TARGET_TRIPLE");
     println!("cargo:rerun-if-env-changed=TARGET");
     println!("cargo:rerun-if-env-changed=PROFILE");
+    println!("cargo:rerun-if-env-changed=GRIDAGENT_CHECK_ONLY");
     propagate_native_telemetry_env();
     register_anyharness_rerun_inputs();
     register_proliferate_worker_rerun_inputs();
@@ -45,7 +46,9 @@ fn main() {
     // A release dependency build still runs this script while the outer Cargo process owns the
     // target directory. Only packaging's complete explicit input set (or a primary-package build)
     // may resolve real sidecars; release mode alone must not launch nested Cargo builds.
-    let stage_real =
+    let check_only = env::var("GRIDAGENT_CHECK_ONLY").as_deref() == Ok("1");
+    assert!(!check_only || !release_profile, "check-only mode is forbidden in release builds");
+    let stage_real = !check_only &&
         should_stage_real_binaries(building_primary_package(), explicit_inputs, release_profile);
     if stage_real {
         if let Err(err) = stage_anyharness_binary() {

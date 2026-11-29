@@ -29,7 +29,7 @@ function readPortEnv(name: string, fallback: number): number {
   return parsed;
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     tailwindcss(),
@@ -55,9 +55,17 @@ export default defineConfig({
       : []),
   ],
   resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
+    alias: [
+      { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
+      ...(command === "serve" ? [
+        { find: /^@proliferate\/product-client\/internal\/(.*)$/, replacement: fileURLToPath(new URL("../packages/product-client/src/", import.meta.url)) + "$1" },
+        { find: /^@proliferate\/product-client\/(ProductClient|host\/.*)$/, replacement: fileURLToPath(new URL("../packages/product-client/src/", import.meta.url)) + "$1" },
+        { find: "@proliferate/product-client/infra/measurement", replacement: fileURLToPath(new URL("../packages/product-client/src/", import.meta.url)) + "lib/infra/measurement/measurement-port" },
+        { find: "@proliferate/product-client/infra/cloud-gateway", replacement: fileURLToPath(new URL("../packages/product-client/src/", import.meta.url)) + "lib/access/cloud/sandbox-gateway-access" },
+        { find: "#product", replacement: fileURLToPath(new URL("../packages/product-client/src/", import.meta.url)).replace(/[/\\]$/, "") },
+      ] : []),
+    ],
+    dedupe: ["react", "react-dom"],
   },
   clearScreen: false,
   build: {
@@ -76,4 +84,4 @@ export default defineConfig({
       ignored: ["**/src-tauri/**"],
     },
   },
-});
+}));
