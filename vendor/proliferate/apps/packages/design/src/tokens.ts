@@ -205,12 +205,8 @@ export const themeTokens = {
    */
   "--color-composer-background": {
     dark: palette.neutral.dark[8],
-    // Light reuses the sanctioned rail plane #f6f6f6
-    // (--color-surface-under / --color-sidebar) rather than adding a fourth
-    // opaque light plane. Its shared border-role hairline makes the perimeter
-    // legible without restoring elevation; dark keeps the stronger
-    // #181818 → #2d2d2d fill step and no perimeter paint.
-    light: palette.neutral.light[2],
+    // A paper-white input has a quiet perimeter in light mode.
+    light: palette.paper,
     provenance: "[RETUNE:surface/composer-fill]", layer: "component",
   },
   "--color-composer-control-active-foreground": {
@@ -601,11 +597,8 @@ export const themeTokens = {
     provenance: "[RETUNE:light/alpha-neutral-system]", layer: "semantic",
   },
   "--color-sidebar": {
-    // Round-2 measurement against the reference app's dark capture: the
-    // sidebar rail reads rgb(34, 34, 34) — one step LIGHTER than the root
-    // surface, not recessed to --color-surface-under. Supersedes the
-    // surface-recess ruling from the prior retune.
-    dark: palette.neutral.dark[5],
+    // Recess the rail relative to the conversation canvas.
+    dark: palette.neutral.dark[2],
     light: palette.neutral.light[2],
     provenance: "[RETUNE:light/two-plane-system]", layer: "semantic",
   },
@@ -976,10 +969,10 @@ export const themeTokens = {
     provenance: "[SHIPPED]", layer: "component",
   },
   "--diffs-font-size": {
-    // Coupled to the "Reading & code" default: follows the 14px UI-text
+    // Coupled to the "Reading & code" default: follows the 15px UI-text
     // default minus 1px for mono optics (ui-foundation appearance ruling).
-    dark: "13px",
-    light: "13px",
+    dark: "14px",
+    light: "14px",
     provenance: "[SHIPPED]", layer: "component",
   },
   "--diffs-line-height": {
@@ -1073,22 +1066,22 @@ export const themeTokens = {
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--font-sans": {
-    dark: "-apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, \"Segoe UI\", sans-serif",
-    light: "-apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, \"Segoe UI\", sans-serif",
-    provenance: "[RETUNE:type/Geist] — trial: native system stack; Geist variant preserved in git history, swap back = revert this value", layer: "semantic",
+    dark: "\"Inter Variable\", \"Segoe UI\", \"Microsoft YaHei UI\", \"PingFang SC\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+    light: "\"Inter Variable\", \"Segoe UI\", \"Microsoft YaHei UI\", \"PingFang SC\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+    provenance: "[RETUNE:type/GridAgent-Inter]", layer: "semantic",
   },
   /**
    * Base document weight. `product.css`'s `body` rule reads this token
    * instead of a bare literal so the value stays single-sourced here.
    */
   "--font-weight-body": {
-    dark: "445",
-    light: "445",
+    dark: "400",
+    light: "400",
     provenance: "[RETUNE:type/body-weight]", layer: "semantic",
   },
   "--font-weight-control": {
-    dark: "450",
-    light: "450",
+    dark: "500",
+    light: "500",
     provenance: "[RETUNE:type/control-weight]", layer: "semantic",
   },
   /**
@@ -1221,10 +1214,10 @@ export const themeTokens = {
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--readable-code-font-size": {
-    // Coupled to the "Reading & code" default: follows the 14px UI-text
+    // Coupled to the "Reading & code" default: follows the 15px UI-text
     // default minus 1px for mono optics (ui-foundation appearance ruling).
-    dark: "13px",
-    light: "13px",
+    dark: "14px",
+    light: "14px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--readable-code-line-height": {
@@ -1271,7 +1264,7 @@ export const themeTokens = {
    */
   "--shadow-composer": {
     dark: "none",
-    light: "0 0 0 1px var(--color-border-heavy), 0 2px 5px rgba(26, 28, 31, 0.10), 0 8px 20px rgba(26, 28, 31, 0.07)",
+    light: "0 0 0 1px var(--color-border), 0 2px 8px rgba(26, 28, 31, 0.06)",
     provenance: "[RETUNE:light/composer-separation]", layer: "component",
   },
   "--shadow-modal": {
@@ -1342,8 +1335,8 @@ export const themeTokens = {
     provenance: "[RETUNE:layout/transcript-measure]", layer: "component",
   },
   "--text-body": {
-    dark: "14px",
-    light: "14px",
+    dark: "15px",
+    light: "15px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-body--letter-spacing": {
@@ -1352,13 +1345,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-body--line-height": {
-    dark: "21px",
-    light: "21px",
+    dark: "22px",
+    light: "22px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-body-emphasis": {
-    dark: "15px",
-    light: "15px",
+    dark: "16px",
+    light: "16px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-body-emphasis--letter-spacing": {
@@ -1367,13 +1360,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-body-emphasis--line-height": {
-    dark: "22px",
-    light: "22px",
+    dark: "23px",
+    light: "23px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-chat": {
-    dark: "14px",
-    light: "14px",
+    dark: "15px",
+    light: "15px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-chat--letter-spacing": {
@@ -1382,8 +1375,8 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-chat--line-height": {
-    dark: "22px",
-    light: "22px",
+    dark: "23px",
+    light: "23px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-chat-meta": {
@@ -1392,8 +1385,8 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-composer": {
-    dark: "14px",
-    light: "14px",
+    dark: "15px",
+    light: "15px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-composer--letter-spacing": {
@@ -1402,13 +1395,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-composer--line-height": {
-    dark: "20px",
-    light: "20px",
+    dark: "21px",
+    light: "21px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-heading": {
-    dark: "17px",
-    light: "17px",
+    dark: "18px",
+    light: "18px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-heading--letter-spacing": {
@@ -1417,13 +1410,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-heading--line-height": {
-    dark: "24px",
-    light: "24px",
+    dark: "25px",
+    light: "25px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-hero": {
-    dark: "26px",
-    light: "26px",
+    dark: "28px",
+    light: "28px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-hero--letter-spacing": {
@@ -1432,8 +1425,8 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-hero--line-height": {
-    dark: "34px",
-    light: "34px",
+    dark: "36px",
+    light: "36px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-message": {
@@ -1497,8 +1490,8 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-brand": {
-    dark: "17px",
-    light: "17px",
+    dark: "18px",
+    light: "18px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-sidebar-brand--letter-spacing": {
@@ -1507,13 +1500,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-brand--line-height": {
-    dark: "24px",
-    light: "24px",
+    dark: "25px",
+    light: "25px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-sidebar-nav": {
-    dark: "13px",
-    light: "13px",
+    dark: "14px",
+    light: "14px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-nav--letter-spacing": {
@@ -1522,13 +1515,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-nav--line-height": {
-    dark: "18px",
-    light: "18px",
+    dark: "19px",
+    light: "19px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-row": {
-    dark: "13px",
-    light: "13px",
+    dark: "14px",
+    light: "14px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-row--letter-spacing": {
@@ -1537,13 +1530,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-sidebar-row--line-height": {
-    dark: "18px",
-    light: "18px",
+    dark: "19px",
+    light: "19px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-title": {
-    dark: "19px",
-    light: "19px",
+    dark: "20px",
+    light: "20px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-title--letter-spacing": {
@@ -1552,13 +1545,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-title--line-height": {
-    dark: "24px",
-    light: "24px",
+    dark: "25px",
+    light: "25px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-ui": {
-    dark: "13px",
-    light: "13px",
+    dark: "14px",
+    light: "14px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-ui--letter-spacing": {
@@ -1567,13 +1560,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-ui--line-height": {
-    dark: "18px",
-    light: "18px",
+    dark: "19px",
+    light: "19px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-ui-sm": {
-    dark: "12px",
-    light: "12px",
+    dark: "13px",
+    light: "13px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-ui-sm--letter-spacing": {
@@ -1582,13 +1575,13 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-ui-sm--line-height": {
-    dark: "16px",
-    light: "16px",
+    dark: "17px",
+    light: "17px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-workspace-title": {
-    dark: "15px",
-    light: "15px",
+    dark: "16px",
+    light: "16px",
     provenance: "[SHIPPED]", layer: "semantic",
   },
   "--text-workspace-title--letter-spacing": {
@@ -1597,8 +1590,8 @@ export const themeTokens = {
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--text-workspace-title--line-height": {
-    dark: "22px",
-    light: "22px",
+    dark: "23px",
+    light: "23px",
     provenance: "[RETUNE:type/closed-ramp]", layer: "semantic",
   },
   "--tracking-heading": {
