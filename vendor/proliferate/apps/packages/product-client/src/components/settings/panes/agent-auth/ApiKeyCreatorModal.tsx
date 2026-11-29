@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "#product/primitives/Button";
 import { Input } from "#product/primitives/Input";
 import { Label } from "#product/primitives/Label";
+import { Select } from "#product/primitives/Select";
 import { ModalShell } from "#product/primitives/patterns/ModalShell";
 import { NoticeBanner } from "#product/primitives/patterns/NoticeBanner";
 import { isValidEnvVarName } from "#product/lib/domain/settings/harness-auth-sources";
@@ -22,6 +23,8 @@ export interface ApiKeyCreatorEnvVarField {
   /** Prefilled value (e.g. the harness env-var suggestion). */
   initialValue?: string;
   helpText?: string;
+  /** When supplied, constrain the field to known credential names using the shared select. */
+  options?: readonly { value: string; label: string }[];
 }
 
 export interface ApiKeyCreatorModalProps {
@@ -94,10 +97,12 @@ export function ApiKeyCreatorModal({
   const trimmedEnvVar = envVarName.trim();
   const invalidEnvVar =
     envVarField !== undefined && trimmedEnvVar.length > 0 && !isValidEnvVarName(trimmedEnvVar);
+  const validOption = !envVarField?.options || envVarField.options.some(option => option.value === trimmedEnvVar);
   const canSubmit =
     value.trim().length > 0
     && (!showTitleField || trimmedTitle.length > 0)
     && (envVarField === undefined || isValidEnvVarName(trimmedEnvVar))
+    && validOption
     && !submitting;
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -160,18 +165,31 @@ export function ApiKeyCreatorModal({
             <Label htmlFor="api-key-env-var" className="text-ui font-medium text-foreground">
               {envVarField.label}
             </Label>
-            <Input
-              id="api-key-env-var"
-              value={envVarName}
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-invalid={invalidEnvVar || undefined}
-              placeholder={envVarField.placeholder ?? "ENV_VAR_NAME"}
-              className="font-mono"
-              onChange={(event) => setEnvVarName(event.currentTarget.value)}
-            />
+            {envVarField.options ? (
+              <Select
+                id="api-key-env-var"
+                value={envVarName}
+                onChange={(event) => setEnvVarName(event.currentTarget.value)}
+              >
+                <option value="" disabled>Select provider</option>
+                {envVarField.options.map(option => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </Select>
+            ) : (
+              <Input
+                id="api-key-env-var"
+                value={envVarName}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={invalidEnvVar || undefined}
+                placeholder={envVarField.placeholder ?? "ENV_VAR_NAME"}
+                className="font-mono"
+                onChange={(event) => setEnvVarName(event.currentTarget.value)}
+              />
+            )}
             <p
               className={`text-ui-sm ${invalidEnvVar ? "text-destructive" : "text-muted-foreground"}`}
             >

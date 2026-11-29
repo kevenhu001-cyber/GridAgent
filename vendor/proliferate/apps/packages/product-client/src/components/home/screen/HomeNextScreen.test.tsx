@@ -65,10 +65,13 @@ const screenMocks = vi.hoisted(() => {
   };
 });
 
+const piFixture = vi.hoisted(() => ({ native: false }));
 vi.mock("#product/hooks/chat/derived/use-pi-model-selector", () => ({
-  usePiMode: () => ({mode:"legacy",pi:undefined}),
-  usePiModelSelector: () => ({mode:"legacy",selection:null,props:{
-    connectionState:"healthy",currentModel:null,groups:[],hasAgents:false,isLoading:false,onSelect:()=>{},
+  usePiMode: () => ({mode: piFixture.native ? "native" : "legacy",pi:undefined}),
+  usePiModelSelector: () => ({mode:piFixture.native ? "native" : "legacy",selection:null,props:{
+    connectionState:"healthy",currentModel:null,groups:piFixture.native ? [{
+      kind:"openai",providerDisplayName:"OpenAI",models:[{kind:"openai",modelId:"test-model",displayName:"Test model",isUnsupported:true}],
+    }] : [],hasAgents:piFixture.native,isLoading:false,availability:"ready",onSelect:()=>{},
   }}),
 }));
 
@@ -194,6 +197,7 @@ vi.mock("#product/components/workspace/chat/input/ChatComposerActions", () => ({
 }));
 
 function resetHomeNext() {
+  piFixture.native = false;
   screenMocks.productHost.desktop = {};
   screenMocks.homeNext.targetDisabledReason = null;
   screenMocks.homeNext.modelGate = { kind: "launchable" };
@@ -242,6 +246,15 @@ describe("HomeNextScreen model availability notices", () => {
     const name = HOME_MODEL_GATE_SEND_BLOCKED_REASON;
     expect(screen.queryByRole("button", { name }) !== null).toBe(named);
 
+  });
+
+  it("restores the original onboarding card surface for native model setup", () => {
+    piFixture.native = true;
+    render(<HomeNextScreen />);
+    expect(document.querySelector("[data-home-onboarding-region]")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Set up models" }));
+    expect(screenMocks.navigate).toHaveBeenCalledWith(expect.stringContaining("agent-api-keys"));
+    expect(screenMocks.handleHomeAction).not.toHaveBeenCalled();
   });
 
   it("caps the home composer using the scaled textarea line-height", () => {

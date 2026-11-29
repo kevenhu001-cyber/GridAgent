@@ -4,7 +4,7 @@
  * keeping transcript and composer widths aligned before and after launch.
  */
 export const CHAT_COLUMN_CLASSNAME = "mx-auto w-full max-w-transcript-thread";
-export const CHAT_SURFACE_GUTTER_CLASSNAME = "px-4";
+export const CHAT_SURFACE_GUTTER_CLASSNAME = "px-4 sm:px-6";
 
 /**
  * Compact control tier: below this composer-container width the labeled

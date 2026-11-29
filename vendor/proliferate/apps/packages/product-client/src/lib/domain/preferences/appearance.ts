@@ -128,8 +128,8 @@ export interface WindowZoomScale {
 export const DEFAULT_APPEARANCE_SIZE_ID: AppearanceSizeId = "default";
 export const DEFAULT_WINDOW_ZOOM_ID: WindowZoomId = "default";
 /** Compact canonical numeric ladders; expanded once into the public API below. */
-const READING_FONT_SIZES = [11, 12, 13, 14, 15, 16, 17, 18] as const;
-const HERO_FONT_SIZES = [23, 24, 25, 26, 28, 29.5, 31, 32.5] as const;
+const READING_FONT_SIZES = [11, 12, 13, 15, 16, 17, 18, 19] as const;
+const HERO_FONT_SIZES = [23, 24, 25, 28, 29, 30, 31.5, 33] as const;
 
 function pixelScale(
   fontSize: number,
@@ -160,7 +160,7 @@ function buildUiFontScale(index: number): UiFontScale {
     /** Workspace titles stay exactly one step above reading prose. */
     workspaceTitle: pixelScale(reading + 1, reading + 8, "-0.005em"),
     heading: pixelScale(reading + 3, reading + 10, "-0.01em"),
-    title: pixelScale(16 + index, 21 + index, "-0.025em"),
+    title: pixelScale(16 + index + (index >= 3 ? 1 : 0), 21 + index + (index >= 3 ? 1 : 0), "-0.025em"),
     hero: pixelScale(hero, hero + 8, "-0.025em"),
     sidebarNav: pixelScale(reading - 1, reading + 4, "0.005em"),
     sidebarRow: pixelScale(reading - 1, reading + 4, "0.005em"),
@@ -256,7 +256,7 @@ const READABLE_CODE_DEFAULT_OFFSET_PX = -1;
 /**
  * Ruling: when "Reading & code" is left at "default" it no longer carries its
  * own absolute rung — it follows the UI text size, minus
- * `READABLE_CODE_DEFAULT_OFFSET_PX` for mono optics (13px code under 14px
+ * `READABLE_CODE_DEFAULT_OFFSET_PX` for mono optics (14px code under 15px
  * chat, 10px under 11px chat, ...). An explicitly chosen non-default code
  * size keeps today's absolute-ladder meaning regardless of the UI size.
  */

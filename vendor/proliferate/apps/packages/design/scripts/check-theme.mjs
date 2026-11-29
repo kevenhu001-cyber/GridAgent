@@ -230,10 +230,8 @@ for (const [name, expected] of Object.entries({
   "--color-surface-editor": "#fafafa",
   "--color-primary": "#1a1c1f",
   "--color-primary-foreground": "#ffffff",
-  // Off-white, not the #ffffff plane: borderless composer chrome means the
-  // fill alone separates the composer from the page (see tokens.ts). It reuses
-  // the rail plane above rather than introducing a fourth opaque light plane.
-  "--color-composer-background": "#f6f6f6",
+  // Paper-white composer is separated by a quiet border and shadow.
+  "--color-composer-background": "#ffffff",
   "--color-composer-backdrop-filter": "none",
   "--color-composer-control-foreground": "var(--color-muted-foreground)",
   "--color-composer-control-muted-foreground": "var(--color-faint)",
@@ -249,7 +247,7 @@ for (const [name, expected] of Object.entries({
   "--color-sidebar-ring": "var(--color-ring)",
   "--color-diff-main-surface": "var(--color-surface)",
   "--color-diff-code-surface": "var(--color-surface-editor)",
-  "--shadow-composer": "0 0 0 1px var(--color-border-heavy), 0 2px 5px rgba(26, 28, 31, 0.10), 0 8px 20px rgba(26, 28, 31, 0.07)",
+  "--shadow-composer": "0 0 0 1px var(--color-border), 0 2px 8px rgba(26, 28, 31, 0.06)",
   "--shadow-subtle": "0 1px 2px rgba(26, 28, 31, 0.06)",
   "--shadow-popover": "0 0 0 0.5px rgba(26, 28, 31, 0.05), 0 4px 12px rgba(26, 28, 31, 0.1)",
   "--shadow-modal": "0 16px 40px rgba(26, 28, 31, 0.18)",

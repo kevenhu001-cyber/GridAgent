@@ -1,4 +1,7 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { buildSettingsHref } from "#product/lib/domain/settings/navigation";
+import type { HomeOnboardingCardModel } from "#product/lib/domain/home/home-screen";
 import { usePiModelSelector } from "#product/hooks/chat/derived/use-pi-model-selector";
 import { resolvePiHomeGate } from "#product/lib/access/pi/home-adapter";
 import { hasPiSessionCapacity } from "#product/lib/access/pi/product-session";
@@ -33,6 +36,7 @@ import { type HomeNextModelSelection } from "#product/lib/domain/home/home-next-
 import { resolveHomeTargetLaunchKindForRepository } from "#product/lib/domain/home/home-target-picker";
 
 export function HomeNextScreen() {
+  const navigate = useNavigate();
   const native = usePiModelSelector();
   const nativeMode = native.mode !== "legacy";
   const {
@@ -124,7 +128,14 @@ export function HomeNextScreen() {
   // resolves — there is no "done" state, so a null result just omits the
   // card.
   const readinessCard = useHomeInstallationReadiness(homeNext.modelGate.kind);
-  const homeOnboardingVisible = !nativeMode && (onboardingCards.length > 0
+  // Reuse the upstream onboarding card and its layout; never offer external Agent setup in Pi mode.
+  const needsNativeCredentials = native.mode === "native" && !native.props.isLoading
+    && native.props.availability === "ready" && native.props.groups.length > 0
+    && !native.props.groups.some(group => group.models.some(model => !model.isUnsupported));
+  const visibleCards: HomeOnboardingCardModel[] = nativeMode
+    ? (needsNativeCredentials ? [{ id: "agent-defaults", icon: "sliders", title: "Set up models", description: "Add a provider API key to start a chat." }] : [])
+    : onboardingCards;
+  const homeOnboardingVisible = nativeMode ? visibleCards.length > 0 : (onboardingCards.length > 0
     || authSetupStep === "settingUp"
     || (authSetupEvidence !== undefined && authSetupEvidence !== null)
     || readinessCard !== null);
@@ -178,10 +189,10 @@ export function HomeNextScreen() {
         />
       )}
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <div className={`flex min-h-0 flex-1 basis-0 items-end justify-center pb-24 ${CHAT_SURFACE_GUTTER_CLASSNAME}`}>
+        <div className={`flex min-h-0 flex-1 basis-0 items-end justify-center pb-20 ${CHAT_SURFACE_GUTTER_CLASSNAME}`}>
           <div className="relative mx-auto w-full max-w-transcript-thread">
             <div className="flex flex-col items-center text-center">
-              <h1 className="max-w-full whitespace-pre-wrap text-hero font-medium text-foreground select-none">
+              <h1 className="max-w-full whitespace-pre-wrap text-hero font-medium tracking-tight text-foreground select-none">
                 <span className="group/title inline-block max-w-full">
                   {promptTarget ? (
                     <>
@@ -225,17 +236,17 @@ export function HomeNextScreen() {
 
             {homeOnboardingVisible ? (
               <div
-                className="absolute inset-x-[29px] top-full mt-8"
+                className="absolute inset-x-0 top-full mt-6 sm:inset-x-6"
                 data-home-onboarding-region
               >
                 <DebugProfiler id="home-onboarding">
                   <HomeOnboardingCards
-                    cards={onboardingCards}
+                    cards={visibleCards}
                     isAddingRepo={isAddingRepo}
-                    onSelect={(card) => handleHomeAction(card.id)}
-                    authSetup={authSetupStep}
-                    authSetupEvidence={authSetupEvidence}
-                    readinessCard={readinessCard}
+                    onSelect={(card) => nativeMode ? navigate(buildSettingsHref({ section: "agent-api-keys" })) : handleHomeAction(card.id)}
+                    authSetup={nativeMode ? undefined : authSetupStep}
+                    authSetupEvidence={nativeMode ? null : authSetupEvidence}
+                    readinessCard={nativeMode ? null : readinessCard}
                     onOpenAgents={() => handleHomeAction("agent-settings")}
                   />
                 </DebugProfiler>
