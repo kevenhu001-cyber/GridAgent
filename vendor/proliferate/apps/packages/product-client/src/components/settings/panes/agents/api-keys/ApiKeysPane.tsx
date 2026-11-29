@@ -141,7 +141,7 @@ function NativeApiKeysPane({bridge}: {bridge: DesktopPiCredentialBridge}) {
     authReady:true, unreachable:false, local:true, createPending:pending==="save", revokePending:pending==="remove",
     create: (input, done) => {
       const provider = providerForEnv(input.envVarName);
-      if (!provider) {showToast("Use OPENAI_API_KEY, ANTHROPIC_API_KEY or GOOGLE_API_KEY."); return;}
+      if (!provider) {showToast("Choose a supported provider."); return;}
       void write("save", () => bridge.save(provider,input.value), done);
     },
     revoke: (id,done) => {
@@ -313,7 +313,15 @@ function ApiKeysView({source}: {source: PaneSource}) {
         heading={AGENT_API_KEYS_COPY.addModalHeading}
         description={local ? "Save or replace the key for the selected provider. Existing sessions keep their current credentials until restarted." : AGENT_API_KEYS_COPY.addModalDescription}
         showTitleField={!local}
-        envVarField={local ? {label:"Provider credential",placeholder:"OPENAI_API_KEY",helpText:"OPENAI_API_KEY, ANTHROPIC_API_KEY or GOOGLE_API_KEY"} : undefined}
+        envVarField={local ? {
+          label: "Provider",
+          options: [
+            { value: "OPENAI_API_KEY", label: "OpenAI" },
+            { value: "ANTHROPIC_API_KEY", label: "Anthropic" },
+            { value: "GOOGLE_API_KEY", label: "Google" },
+          ],
+          helpText: "Choose the provider for this API key.",
+        } : undefined}
         submitLabel={AGENT_API_KEYS_COPY.addAction}
         submitting={source.createPending}
         error={null}
