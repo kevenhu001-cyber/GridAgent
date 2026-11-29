@@ -54,6 +54,7 @@ jobs:
           repository: ${{ github.repository }}
           run-id: '46252235828'
           artifact-ids: '15308121865'
+          merge-multiple: true
           path: installers
       - name: Verify installers and publish unsigned GitHub prerelease
         shell: bash
@@ -63,7 +64,7 @@ jobs:
           shopt -s nullglob
           msi=( *.msi )
           exe=( *.exe )
-          [[ "${#msi[@]}" == 1 && "${#exe[@]}" == 1 ]]
+          [[ "${#msi[@]}" == 1 && "${#exe[@]}" == 1 ]] || { echo "::error::Expected one MSI and one EXE"; find . -maxdepth 2 -type f -printf "%f\n"; exit 1; }
           sha256sum --check --strict SHA256SUMS.txt
           files=( "${msi[@]}" "${exe[@]}" SHA256SUMS.txt )
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
