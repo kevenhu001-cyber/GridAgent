@@ -10,7 +10,13 @@ from filelock import FileLock
 
 from . import plugins
 from . import scientific_workspace as ws
-from .scientific_library import MAX_PLUGINS, environment_inventory, managed_targets, preflight, selected_plugins
+from .scientific_library import (
+    MAX_PLUGINS,
+    environment_inventory,
+    managed_targets,
+    preflight,
+    selected_plugins,
+)
 from .verified_python import require_runtime
 
 PROTOCOL = "scientific-python-v1"
