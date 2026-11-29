@@ -44,12 +44,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.19.0'
+          cache: pnpm
+          cache-dependency-path: vendor/proliferate/pnpm-lock.yaml
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: vendor/proliferate -> target
+          key: windows-release
       - name: Validate version and package Windows preview
         shell: pwsh
         run: ./scripts/package-windows-preview.ps1
