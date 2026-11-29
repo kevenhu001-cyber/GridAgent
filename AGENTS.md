@@ -39,7 +39,7 @@ Preserve the existing Proliferate UI and mature non-Agent infrastructure. Before
 
 ## UI baseline preservation (2026-11-29)
 
-Treat the preserved Proliferate 0.4.27 import (`cb39ab674056e1619432149f88a484d9fe80374d`) as the visual and interaction baseline. Before changing a view, compare it against that commit; prefer restoring upstream markup, spacing, primitives and interaction patterns over a redesign. Preserve GridAgent branding and first-party scientific capabilities. Adapt data and permissions at existing boundaries; never enable controls whose Pi runtime cannot honor them. No broad UI restyling, independent views, or replacement design system without separate owner approval. Document necessary deviations and require real Windows screenshots and interaction verification before asserting visual parity.
+Treat the preserved Proliferate 0.4.27 import (`cb39ab674056e1619432149f88a484d9fe80374d`) as the structural and interaction baseline. The owner approved a ChatGPT-inspired typography and visual-token refinement on 2026-11-29 (see docs/ui-design.md). Before changing a view, compare it against the import; preserve upstream markup, primitives and interaction patterns while applying GridAgent's shared visual tokens. Do not introduce page-specific fonts or duplicated style systems. Preserve GridAgent branding and first-party scientific capabilities. Adapt data and permissions at existing boundaries; never enable controls whose Pi runtime cannot honor them. No broad UI restyling, independent views, or replacement design system without separate owner approval. Document necessary deviations and require real Windows screenshots and interaction verification before asserting visual parity.
 
 ## Open-source-first infrastructure
 
