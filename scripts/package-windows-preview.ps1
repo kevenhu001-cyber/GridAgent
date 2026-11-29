@@ -19,6 +19,8 @@ $config.identifier = 'com.topodrive.gridagent'
 $config.version = $version
 $config.app.windows[0].title = 'GridAgent'
 $config.bundle.publisher = 'TopoDrive'
+$config.bundle.copyright = 'Copyright © TopoDrive. Lead developer: Adex Hu'
+$config.bundle.icon = @('icons/32x32.png', 'icons/128x128.png', 'icons/128x128@2x.png', 'icons/icon.ico')
 $config.bundle.targets = @('msi', 'nsis')
 $config.bundle.createUpdaterArtifacts = $false
 $config.bundle.resources += 'gridagent-runtime/'
@@ -28,6 +30,8 @@ $config.plugins.updater.endpoints = @()
 $config.plugins['deep-link'].desktop.schemes = @('gridagent')
 $originalConfig = Get-Content $configPath -Raw
 try {
+    python -m pip install 'Pillow==11.3.0'
+    python (Join-Path $PSScriptRoot 'generate-windows-branding.py')
     & (Join-Path $PSScriptRoot 'stage-windows-runtime.ps1') -Destination (Join-Path $tauri 'gridagent-runtime')
     $config | ConvertTo-Json -Depth 100 | Set-Content -Path $configPath -Encoding utf8
     $env:CARGO_TARGET_DIR = Join-Path $vendor 'target'

@@ -14,6 +14,9 @@ with Node 22.19.0, pnpm 10.11.0, stable Rust with the MSVC x64 target and the
 Windows SDK:
 
 ```powershell
+# From vendor/proliferate, generate native GridAgent icons first.
+python -m pip install Pillow==11.3.0
+python ../../scripts/generate-windows-branding.py
 pnpm install --frozen-lockfile
 pnpm --filter proliferate build
 cargo check --locked --target x86_64-pc-windows-msvc -p proliferate --tests

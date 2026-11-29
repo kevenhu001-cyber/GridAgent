@@ -45,7 +45,8 @@ def test_actual_kernel_fixture_preserves_state_and_stops_on_error(tmp_path):
 
 def test_each_cell_has_independent_output_budget_and_callback():
     class Client:
-        hooks = []
+        def __init__(self):
+            self.hooks = []
 
         def execute_interactive(self, source, *, output_hook, **kwargs):
             self.hooks.append(output_hook)
