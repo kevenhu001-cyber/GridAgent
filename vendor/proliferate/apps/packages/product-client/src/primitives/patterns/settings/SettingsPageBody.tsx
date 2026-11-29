@@ -24,11 +24,11 @@ export interface SettingsPageBodyProps
  * Values transcribed from the surveyed panes, not invented: `max-w-[50rem]` is
  * the settings page-width contract, formerly on `SettingsScreen`'s centering
  * container and handed off to the panes here,
- * and `space-y-6` is the root rhythm of 22 of the 26 surveyed pane roots.
+ * and `space-y-8` gives the shared settings sections a quieter reading rhythm.
  */
 export function SettingsPageBody({ children, ...props }: SettingsPageBodyProps) {
   return (
-    <section className="w-full max-w-[50rem] space-y-6" {...props}>
+    <section className="w-full max-w-[50rem] space-y-8" {...props}>
       {children}
     </section>
   );
