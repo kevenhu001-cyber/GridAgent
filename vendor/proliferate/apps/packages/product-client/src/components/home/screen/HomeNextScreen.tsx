@@ -189,10 +189,10 @@ export function HomeNextScreen() {
         />
       )}
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <div className={`flex min-h-0 flex-1 basis-0 items-end justify-center pb-24 ${CHAT_SURFACE_GUTTER_CLASSNAME}`}>
+        <div className={`flex min-h-0 flex-1 basis-0 items-end justify-center pb-20 ${CHAT_SURFACE_GUTTER_CLASSNAME}`}>
           <div className="relative mx-auto w-full max-w-transcript-thread">
             <div className="flex flex-col items-center text-center">
-              <h1 className="max-w-full whitespace-pre-wrap text-hero font-medium text-foreground select-none">
+              <h1 className="max-w-full whitespace-pre-wrap text-hero font-medium tracking-tight text-foreground select-none">
                 <span className="group/title inline-block max-w-full">
                   {promptTarget ? (
                     <>
@@ -236,7 +236,7 @@ export function HomeNextScreen() {
 
             {homeOnboardingVisible ? (
               <div
-                className="absolute inset-x-[29px] top-full mt-8"
+                className="absolute inset-x-0 top-full mt-6 sm:inset-x-6"
                 data-home-onboarding-region
               >
                 <DebugProfiler id="home-onboarding">
