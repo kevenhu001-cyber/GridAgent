@@ -177,18 +177,18 @@ export function ApiKeyCreatorModal({
                 ))}
               </Select>
             ) : (
-            <Input
-              id="api-key-env-var"
-              value={envVarName}
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-invalid={invalidEnvVar || undefined}
-              placeholder={envVarField.placeholder ?? "ENV_VAR_NAME"}
-              className="font-mono"
-              onChange={(event) => setEnvVarName(event.currentTarget.value)}
-            />
+              <Input
+                id="api-key-env-var"
+                value={envVarName}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={invalidEnvVar || undefined}
+                placeholder={envVarField.placeholder ?? "ENV_VAR_NAME"}
+                className="font-mono"
+                onChange={(event) => setEnvVarName(event.currentTarget.value)}
+              />
             )}
             <p
               className={`text-ui-sm ${invalidEnvVar ? "text-destructive" : "text-muted-foreground"}`}
