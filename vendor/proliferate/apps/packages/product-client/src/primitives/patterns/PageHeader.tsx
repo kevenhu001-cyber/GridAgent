@@ -38,8 +38,8 @@ const VARIANT_CLASSES: Record<
   flat: {
     root: "flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between",
     heading: "min-w-0 space-y-1",
-    title: "text-title font-semibold tracking-[-0.012em] text-foreground",
-    description: "max-w-2xl text-ui-sm text-muted-foreground",
+    title: "text-title font-semibold tracking-tight text-foreground",
+    description: "max-w-2xl text-ui text-muted-foreground",
     actions: "flex shrink-0 items-center",
   },
 };
