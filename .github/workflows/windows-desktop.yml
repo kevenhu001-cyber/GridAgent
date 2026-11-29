@@ -80,6 +80,8 @@ jobs:
       - name: Verify scientific Markdown math
         run: pnpm --filter @proliferate/product-client test src/components/workspace/chat/transcript/MarkdownBody.test.tsx
       - name: Compile-check the Tauri host and its tests
+        env:
+          GRIDAGENT_CHECK_ONLY: '1'
         run: cargo check --locked --target x86_64-pc-windows-msvc -p proliferate --tests
   desktop-tests:
     needs: desktop
