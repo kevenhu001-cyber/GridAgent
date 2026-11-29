@@ -1,0 +1,100 @@
+name: Promote existing GridAgent Windows preview
+
+on:
+  push:
+    branches: ['release/promote-v0.1.0-preview']
+    paths: ['.github/workflows/promote-existing-preview.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: gridagent-promote-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/release/promote-v0.1.0-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_SHA: 9a5b9c054d1c29f1beeabec653c26336112e214d
+      SOURCE_TREE: d33db21cdecfed359bf6dd08c1b166101569bef7
+      RUN_ID: '46252235828'
+      ARTIFACT_ID: '15308121865'
+      TAG: v0.1.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source tree, successful run and artifact identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main --tags
+          git merge-base --is-ancestor "$SOURCE_SHA" origin/main
+          test "$(git rev-parse "$SOURCE_SHA^{tree}")" = "$SOURCE_TREE"
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > "$RUNNER_TEMP/source-run.json"
+          jq -e --arg tree "$SOURCE_TREE" '.conclusion == "success" and .head_commit.tree_id == $tree and .name == "Windows installer preview"' "$RUNNER_TEMP/source-run.json" >/dev/null
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/source-artifact.json"
+          jq -e --arg run "$RUN_ID" '.expired == false and (.workflow_run.id|tostring) == $run and .name == "gridagent-windows-x64-preview" and .digest == "sha256:8df0137239feccbf487288b9216892179550c88899010e34e6bccc0fcafed954"' "$RUNNER_TEMP/source-artifact.json" >/dev/null
+          test "$(git show "$SOURCE_SHA:pyproject.toml" | python -c 'import sys,tomllib; print("v"+tomllib.loads(sys.stdin.read())["project"]["version"])')" = "$TAG"
+      - name: Download the already built installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: '46252235828'
+          artifact-ids: '15308121865'
+          path: installers
+      - name: Verify installers and publish unsigned GitHub prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd installers
+          shopt -s nullglob
+          msi=( *.msi )
+          exe=( *.exe )
+          [[ "${#msi[@]}" == 1 && "${#exe[@]}" == 1 ]]
+          sha256sum --check --strict SHA256SUMS.txt
+          files=( "${msi[@]}" "${exe[@]}" SHA256SUMS.txt )
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
+            [[ "$(git rev-parse "$TAG^{commit}")" == "$SOURCE_SHA" ]]
+          fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          GridAgent v0.1.0 Windows x64 packaging preview (unsigned).
+
+          Includes MSI and NSIS EXE installers plus SHA256SUMS.txt. Reuses the verified successful GitHub Actions artifact from run 46252235828; no rebuild. Source tree matches the merged PR #29 revision.
+
+          This is a public **prerelease**, not a production release. Installed GUI, real provider, workspace authorization and Windows Sandbox execution have not yet been fully validated. Windows may display an unsigned application warning.
+
+          Build provenance: https://github.com/kevenhu001-cyber/GridAgent/actions/runs/46252235828
+          Source commit: 9a5b9c054d1c29f1beeabec653c26336112e214d
+          EOF
+            gh release create "$TAG" "${files[@]}" --target "$SOURCE_SHA" --draft --prerelease --title "GridAgent v0.1.0 Windows preview" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          gh release view "$TAG" --json isPrerelease,assets | jq -e '.isPrerelease and (.assets|length)==3' >/dev/null
+          remote="$(mktemp -d)"
+          gh release download "$TAG" --dir "$remote"
+          for file in "${files[@]}"; do
+            cmp "$file" "$remote/$file"
+          done
+          gh release edit "$TAG" --draft=false --prerelease
+          gh release view "$TAG" --json url,isDraft,isPrerelease,assets
+      - name: Publish the same release to AtomGit (no build)
+        env:
+          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+          ATOMGIT_OWNER: ${{ secrets.ATOMGIT_OWNER }}
+          ATOMGIT_REPO: ${{ secrets.ATOMGIT_REPO }}
+          REQUESTED_TAG: v0.1.0
+        run: GITHUB_EVENT_NAME=workflow_dispatch python scripts/sync-atomgit-release.py
