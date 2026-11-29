@@ -78,19 +78,19 @@ describe("appearance preferences", () => {
       title: { fontSize: "18px", lineHeight: "23px", letterSpacing: "-0.025em" },
     });
     expect(UI_FONT_SCALES.default).toEqual({
-      uiSm: { fontSize: "12px", lineHeight: "16px", letterSpacing: "0.01em" },
-      ui: { fontSize: "13px", lineHeight: "18px", letterSpacing: "0.005em" },
-      chat: { fontSize: "14px", lineHeight: "22px", letterSpacing: "0" },
-      composer: { fontSize: "14px", lineHeight: "20px", letterSpacing: "0" },
-      body: { fontSize: "14px", lineHeight: "21px", letterSpacing: "0" },
-      bodyEmphasis: { fontSize: "15px", lineHeight: "22px", letterSpacing: "-0.005em" },
-      workspaceTitle: { fontSize: "15px", lineHeight: "22px", letterSpacing: "-0.005em" },
-      heading: { fontSize: "17px", lineHeight: "24px", letterSpacing: "-0.01em" },
-      title: { fontSize: "19px", lineHeight: "24px", letterSpacing: "-0.025em" },
-      hero: { fontSize: "26px", lineHeight: "34px", letterSpacing: "-0.025em" },
-      sidebarNav: { fontSize: "13px", lineHeight: "18px", letterSpacing: "0.005em" },
-      sidebarRow: { fontSize: "13px", lineHeight: "18px", letterSpacing: "0.005em" },
-      sidebarBrand: { fontSize: "17px", lineHeight: "24px", letterSpacing: "-0.01em" },
+      uiSm: { fontSize: "13px", lineHeight: "17px", letterSpacing: "0.01em" },
+      ui: { fontSize: "14px", lineHeight: "19px", letterSpacing: "0.005em" },
+      chat: { fontSize: "15px", lineHeight: "23px", letterSpacing: "0" },
+      composer: { fontSize: "15px", lineHeight: "21px", letterSpacing: "0" },
+      body: { fontSize: "15px", lineHeight: "22px", letterSpacing: "0" },
+      bodyEmphasis: { fontSize: "16px", lineHeight: "23px", letterSpacing: "-0.005em" },
+      workspaceTitle: { fontSize: "16px", lineHeight: "23px", letterSpacing: "-0.005em" },
+      heading: { fontSize: "18px", lineHeight: "25px", letterSpacing: "-0.01em" },
+      title: { fontSize: "20px", lineHeight: "25px", letterSpacing: "-0.025em" },
+      hero: { fontSize: "28px", lineHeight: "36px", letterSpacing: "-0.025em" },
+      sidebarNav: { fontSize: "14px", lineHeight: "19px", letterSpacing: "0.005em" },
+      sidebarRow: { fontSize: "14px", lineHeight: "19px", letterSpacing: "0.005em" },
+      sidebarBrand: { fontSize: "18px", lineHeight: "25px", letterSpacing: "-0.01em" },
     });
   });
 
@@ -115,8 +115,8 @@ describe("appearance preferences", () => {
   it("extends the upper rung instead of duplicating it", () => {
     expect(cssLengthToPx(UI_FONT_SCALES.xxxlarge.ui.fontSize))
       .toBeGreaterThan(cssLengthToPx(UI_FONT_SCALES.xxlarge.ui.fontSize));
-    expect(UI_FONT_SCALES.xxxlarge.composer.fontSize).toBe("18px");
-    expect(READABLE_CODE_FONT_SCALES.xxxlarge.monacoFontSize).toBe(18);
+    expect(UI_FONT_SCALES.xxxlarge.composer.fontSize).toBe("19px");
+    expect(READABLE_CODE_FONT_SCALES.xxxlarge.monacoFontSize).toBe(19);
   });
 
   it("keeps workspace titles exactly one step above body text at every preset", () => {
@@ -212,12 +212,12 @@ describe("appearance preferences", () => {
    * today's absolute-ladder meaning.
    */
   describe("resolveReadableCodeFontScale coupling", () => {
-    it("resolves the default/default pairing to 13px across all three surfaces", () => {
+    it("resolves the default/default pairing to 14px across all three surfaces", () => {
       const scale = resolveReadableCodeFontScale("default", "default");
-      expect(scale.codeFontSize).toBe("13px");
-      expect(scale.diffsFontSize).toBe("13px");
-      expect(scale.monacoFontSize).toBe(13);
-      expect(scale.monacoLineHeight).toBe(21);
+      expect(scale.codeFontSize).toBe("14px");
+      expect(scale.diffsFontSize).toBe("14px");
+      expect(scale.monacoFontSize).toBe(14);
+      expect(scale.monacoLineHeight).toBe(22);
       expect(scale.codeLineHeight).toBe("1.625");
       expect(scale.diffsLineHeight).toBe("calc(var(--diffs-font-size) * 1.8)");
     });
@@ -238,10 +238,10 @@ describe("appearance preferences", () => {
       }
     });
 
-    it("keeps an explicit xxxlarge rung at 18px even against the smallest UI size", () => {
+    it("keeps an explicit xxxlarge rung at 19px even against the smallest UI size", () => {
       const scale = resolveReadableCodeFontScale("xxxlarge", "xxsmall");
-      expect(scale.codeFontSize).toBe("18px");
-      expect(scale.monacoFontSize).toBe(18);
+      expect(scale.codeFontSize).toBe("19px");
+      expect(scale.monacoFontSize).toBe(19);
     });
   });
 });
