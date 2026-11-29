@@ -79,7 +79,7 @@ export const densityRungs = {
     iconButtonSm: "1.25rem",
     iconButtonMd: "1.5rem",
     iconButtonLg: "1.75rem",
-    transcriptTurnGap: "1rem",
+    transcriptTurnGap: "1.5rem",
     transcriptTurnGapTight: "0.25rem",
   },
 } as const satisfies Record<string, DensityRung>;
